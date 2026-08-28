@@ -347,7 +347,7 @@ div.pipeline-message {
 }
 
 ._jsPlumb_connector {
-    z-index: -100;
+    z-index: 1;
 }
 
 div.infoPanel {

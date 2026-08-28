@@ -191,6 +191,17 @@ public class PipelineVersionContributorTest {
     }
 
     @Test
+    public void testSetVersionOverwritesPreExistingAction() throws Exception {
+        FreeStyleProject project = jenkins.createFreeStyleProject("firstProject");
+        FreeStyleBuild build = project.scheduleBuild2(0, new BuildCommand.CLICause(),
+                new PipelineVersionContributor.PipelineVersionAction("stale-version")).get();
+
+        PipelineVersionContributor.setVersion(build, "fresh-version");
+
+        assertEquals("fresh-version", PipelineVersionContributor.getVersion(build));
+    }
+
+    @Test
     @Issue({"JENKINS-28848", "JENKINS-38062", "JENKINS-59651"})
     public void testWithBuildNameSetterPluginAndAdditionalParameters() throws Exception {
         try {
