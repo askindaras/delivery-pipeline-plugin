@@ -96,7 +96,7 @@ public class PipelineVersionContributor extends BuildWrapper {
         if (action == null) {
             build.addAction(new PipelineVersionAction(version));
         } else {
-            build.replaceAction(new PipelineVersionAction(version));
+            build.replaceAction(action);
         }
     }
 
